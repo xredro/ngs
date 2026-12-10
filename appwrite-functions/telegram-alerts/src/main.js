@@ -1,17 +1,4 @@
-/* X-Redro Telegram Alerts: Appwrite Function (Node.js 18+, no dependencies)
 
-   1. Connects a seller to the bot (one-time code, deep link or typed code).
-   2. Sends a Telegram message to the seller for: new_order, order_updated (and optionally order_cancelled, additional_payment).
-   3. Keeps the bot token and the API key on the server. The website never sees them.
-
-   The Telegram call is the same one as in the test page:
-     POST https://api.telegram.org/bot<TOKEN>/sendMessage   { chat_id, text }
-
-   Routes (the path after the function's domain):
-     POST /telegram         Telegram webhook (checked with the webhook secret)
-     POST /notify           from the order pages (checked against the database)
-     POST /link/start | /link/status | /link/test | /link/settings | /link/disconnect    (seller, checked with an Appwrite JWT sent in the body)
-*/
 const crypto = require('crypto');
 
 const COL = { orders: 'orders', forms: 'form', links: 'telegram_links', events: 'telegram_events', updates: 'order_updates', reviews: 'order_reviews' };
