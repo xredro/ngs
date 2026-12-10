@@ -13,3 +13,8 @@
 .tg-note { margin: 0; font-size: var(--xr-fs-sm, 14px); color: var(--xr-text-2, #5f6469); }
 @keyframes tg-pulse { 50% { opacity: .35; } }
 @media (prefers-reduced-motion: reduce) { .tg-dot--wait { animation: none; } }
+
+/* connect code + helper text */
+.tg-code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 26px; font-weight: 700; letter-spacing: .18em; text-align: center; padding: 14px 10px; border-radius: 12px; background: var(--xr-surface-2, rgba(127,127,127,.12)); user-select: all; -webkit-user-select: all; }
+.tg-steps li::marker { font-weight: 700; }
+.tg-actions .xr-btn[disabled] { opacity: .6; pointer-events: none; }
