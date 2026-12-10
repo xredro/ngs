@@ -6,7 +6,7 @@
    Put the Function's domain below (no slash at the end), as shown in Appwrite -> Functions -> telegram-alerts -> Domains. */
 (function () {
   "use strict";
-  var FUNCTION_URL = "";        // <-- PASTE YOUR FUNCTION DOMAIN HERE, e.g. https://xxxxxxxx.fra.appwrite.run
+  var FUNCTION_URL = "https://telegram-alerts.nyc.appwrite.run";        // <-- PASTE YOUR FUNCTION DOMAIN HERE, e.g. https://xxxxxxxx.fra.appwrite.run
 
   /* ---------- 1. the hook used by form.js, order.js, orders.js, orders-updates.js ---------- */
   window.xrTelegramNotify = function (event, orderId, refId) {
