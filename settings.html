@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="css/xr-tokens.css">
   <link rel="stylesheet" href="css/xr-components.css">
   <link rel="stylesheet" href="css/settings-v2.css">
+  <link rel="stylesheet" href="css/telegram.css">
 </head>
 <body class="xr-app">
 <script>
@@ -119,6 +120,12 @@
     <p class="xr-hint set-help">Turn this off while orders are being delivered so nothing changes mid-delivery. Customers keep their order card, but the Retrieve My Order page tells them you have turned changes off. Turn it back on any time. Changes are saved straight away.</p>
   </section>
 
+  <!-- TELEGRAM ORDER ALERTS (js/telegram.js fills #tgBody) -->
+  <section class="xr-card set-card" id="tgCard" aria-labelledby="tgH">
+    <h2 class="xr-h3" id="tgH">Telegram order alerts</h2>
+    <div class="tg-body" id="tgBody"><p class="tg-note">Loading&hellip;</p></div>
+  </section>
+
   <!-- SUBSCRIPTION -->
   <section class="xr-card set-card" aria-labelledby="subH">
     <h2 class="xr-h3" id="subH">Your plan</h2>
@@ -172,6 +179,7 @@
 <script src="https://cdn.jsdelivr.net/npm/appwrite@13.0.1"></script>
 <script src="js/time-left.js"></script>
 <script src="js/settings.js"></script>
+<script src="js/telegram.js"></script>
 <script src="js/themeF.js"></script>
 <script src="js/alert.js"></script>
 <script>
