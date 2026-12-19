@@ -7,4 +7,4 @@ Disallow: /admin.html
 Disallow: /order.html
 Disallow: /design-system.html
 
-Sitemap: https://xredro.pages.dev/sitemap.xml
+Sitemap: https://xredro.com.ng/sitemap.xml
