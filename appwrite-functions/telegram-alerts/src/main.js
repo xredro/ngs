@@ -24,6 +24,7 @@ function getEnv() {
   };
 }
 
+
 /* ------------------------------------------------------------------ entry */
 module.exports = async ({ req, res, log, error }) => {
   const env = getEnv();
