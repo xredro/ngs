@@ -111,7 +111,7 @@ function highlightSelectedTheme() {
 // while the Cloudflare Pages deployment serves it from the site root.
 const XREDRO_FORM_HOSTS = {
   github: "https://xredro.github.io/ng/form.html",
-  cloudflare: "https://xredro.pages.dev/form.html"
+  cloudflare: "https://xredro.com.ng/form.html"
 };
 function getPublicFormLink(formOwnerId, platform = "current") {
   const id = encodeURIComponent(String(formOwnerId || ""));
@@ -252,7 +252,7 @@ ORIGINAL_BUY_SUBSCRIPTION_END
 // Replaces the old buySubscription(days) flow: sends the seller to
 // an external page where they upload their payment proof manually.
 // TODO: replace this placeholder URL with your real payment/upload page.
-const PAYMENT_UPLOAD_URL = "https://xredro.pages.dev/form?fid=697c34ab17039e5fc78f";
+const PAYMENT_UPLOAD_URL = "https://xredro.com.ng/form?fid=697c34ab17039e5fc78f";
 
 function goToPaymentUpload() {
   window.location.href = PAYMENT_UPLOAD_URL;

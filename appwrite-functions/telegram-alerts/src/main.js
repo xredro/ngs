@@ -1,3 +1,4 @@
+
 /* X-Redro Telegram Alerts: Appwrite Function (Node.js 18+, no dependencies)
 
    1. Connects a seller to the bot (one-time code, deep link or typed code).
@@ -36,6 +37,7 @@ function getEnv() {
     BUCKET: e.XREDRO_BUCKET_ID || '696825350032fe17c1eb'
   };
 }
+
 
 /* ------------------------------------------------------------------ entry */
 module.exports = async ({ req, res, log, error }) => {
