@@ -168,9 +168,7 @@ function getPlan() {
   const presets = {
     weekly: { label:"weekly", days:7 },
     monthly: { label:"monthly", days:30 },
-    bimonthly: { label:"bimonthly", days:60 },
-    quarterly: { label:"quarterly", days:90 },
-    fourmonthly: { label:"fourmonthly", days:120 }
+    quarterly: { label:"quarterly", days:90 }
   };
   if (presets[value]) return presets[value];
 
@@ -218,7 +216,7 @@ function formatRemaining(ms) {
 
 /* ===== batch mode =====
    Reads the orders in YOUR store that you marked Paid (these are the subscription payments customers sent), works out the
-   customer's email and the plan they picked (1, 2, 3 or 4 months) from each order, checks the account, and then activates or
+   customer's email and the plan they picked (7 or 30 days) from each order, checks the account, and then activates or
    extends every selected one through the same Function as the single form. Finished orders are set to Delivered so they
    are never processed twice.
    The detection below is based on the labels and product names in your subscription store. If yours differ, change these. */
@@ -226,11 +224,8 @@ const BATCH_DB_ID = "695c4fce0039f513dc83";
 const BATCH_ORDERS = "orders";
 const BATCH_EMAIL_LABEL = /e-?mail/i;                       // a field whose label contains "email"
 const BATCH_PLANS = [                                        // first match wins; tested against product names and descriptions
-  { label: "fourmonthly", days: 120, test: /\b120\b|\b4\s*-?\s*months?\b|four\s+months?/i },
-  { label: "quarterly", days: 90, test: /\b90\b|\b3\s*-?\s*months?\b|three\s+months?|quarter/i },
-  { label: "bimonthly", days: 60, test: /\b60\b|\b2\s*-?\s*months?\b|two\s+months?/i },
-  { label: "monthly", days: 30, test: /\b30\b|\b1\s*-?\s*months?\b|one\s+month|\bmonth\b/i },
-  { label: "weekly", days: 7, test: /\b7\b|week/i }
+  { label: "weekly", days: 7, test: /\b7\b|week/i },
+  { label: "monthly", days: 30, test: /\b30\b|month/i }
 ];
 const BATCH_DONE_KEY = "xr-batch-done";
 let batchRows = [];
