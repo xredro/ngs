@@ -2,7 +2,7 @@
 window.XR_CFG = {
   endpoint: "https://nyc.cloud.appwrite.io/v1",
   projectId: "xredro",
-  telegramUrl: ""   // add later, e.g. https://xxxx.nyc.appwrite.run
+  telegramUrl: "https://telegram-alerts2.nyc.appwrite.run"   // add later, e.g. https://xxxx.nyc.appwrite.run
 };
 
 /* Store (form) IDs are short random codes, so stores are looked up by their owner. */
