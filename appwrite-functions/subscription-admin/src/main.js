@@ -1,4 +1,4 @@
-const { Client, Databases, Query, ID } = require('node-appwrite');
+const { Client, Databases, Query, ID, Permission, Role } = require('node-appwrite');
 
 module.exports = async ({ req, res, log, error }) => {
   try {
@@ -94,7 +94,7 @@ module.exports = async ({ req, res, log, error }) => {
       const created = await databases.createDocument(databaseId, subscriptionsCollectionId, ID.unique(), {
         userId, plan: planLabel, durationDay: durationDays,
         startsAt: now.toISOString(), expiresAt: expiry.toISOString(), status: 'active'
-      });
+      }, [Permission.read(Role.user(userId))]);
 
       const existing = await databases.listDocuments(databaseId, subscriptionsCollectionId, [
         Query.equal('userId', userId), Query.equal('status', 'active'), Query.limit(100)
