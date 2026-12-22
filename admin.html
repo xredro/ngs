@@ -44,10 +44,8 @@
         <select id="planSelect" required>
           <option value="">Select a plan</option>
           <option value="weekly">Weekly — 7 days</option>
-          <option value="monthly">1 month — 30 days (₦500)</option>
-          <option value="bimonthly">2 months — 60 days (₦1,000)</option>
-          <option value="quarterly">3 months — 90 days (₦1,500)</option>
-          <option value="fourmonthly">4 months — 120 days (₦2,000)</option>
+          <option value="monthly">Monthly — 30 days</option>
+          <option value="quarterly">Quarterly — 90 days</option>
           <option value="custom">Custom duration</option>
         </select>
 
@@ -65,7 +63,7 @@
     <section id="batchPanel" class="admin-card batch-card hidden">
       <p class="eyebrow">BATCH MODE</p>
       <h2 class="batch-title">Paid subscription orders</h2>
-      <p class="batch-help">Loads every order in your store that you marked <b>Paid</b>, reads each customer's email and whether they picked 1, 2, 3 or 4 months, and activates or extends them all at once. Anyone with time left keeps it: it is added to the new plan. Finished orders are set to Delivered.</p>
+      <p class="batch-help">Loads every order in your store that you marked <b>Paid</b>, reads each customer's email and whether they picked 7 or 30 days, and activates or extends them all at once. Anyone with time left keeps it: it is added to the new plan. Finished orders are set to Delivered.</p>
       <div class="batch-toolbar">
         <button type="button" id="batchLoadBtn" class="batch-btn">Load paid orders</button>
         <label class="batch-all"><input type="checkbox" id="batchAll"> Select all ready</label>
