@@ -179,7 +179,7 @@ async function telegramWebhook(env, update) {
     }
     const name = [msg.from && msg.from.first_name, msg.from && msg.from.last_name].filter(Boolean).join(' ') || (msg.from && msg.from.username) || '';
     await updateDoc(env, COL.links, link.$id, { chatId, status: 'connected', enabled: true, code: '', codeExpiresAt: '', telegramName: clip(name, 100), connectedAt: new Date().toISOString() });
-    let store = 'your store'; try { const f = await getDoc(env, COL.forms, link.userId); if (f && f.title) store = f.title; } catch (e) { /* ignore */ }
+    let store = 'your store'; try { const q = v => encodeURIComponent(JSON.stringify(v)); const f = (await aw(env, 'GET', docPath(env, COL.forms) + `?queries[]=${q({ method: 'equal', attribute: 'userId', values: [link.userId] })}`)).documents[0]; if (f && f.title) store = f.title; } catch (e) { /* ignore */ }
     await sendText(env, chatId, `✅ <b>Connected!</b>\nYou will now get a message here for <b>${esc(store)}</b> when:\n• a customer places an order\n• a customer changes or updates an order\n\nGo back to X-Redro Settings and tap <b>Send test message</b> to check.`);
     return;
   }
