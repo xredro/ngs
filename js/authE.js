@@ -18,8 +18,8 @@ let verifyRemaining = 0;
 EXTERNAL SERVICE SETUP
 ========================= */
 const client = new Appwrite.Client()  
-  .setEndpoint('https://nyc.cloud.appwrite.io/v1')  
-  .setProject('695981480033c7a4eb0d');  
+  .setEndpoint(window.XR_CFG.endpoint)  
+  .setProject(window.XR_CFG.projectId);  
   
 const account = new Appwrite.Account(client);  
 const databases = new Appwrite.Databases(client);
@@ -232,9 +232,7 @@ async function ensureUserProvisioned(user) {
 
   // Create a default order form once. An empty product list is safer than
   // publishing a fake "Sample Product" at a zero price for new sellers.
-  try {
-    await databases.getDocument(DB_ID, FORMS, user.$id);
-  } catch (formReadError) {
+  if (!(await xrMyForm(databases, user.$id))) {
     const defaultFields = [
       { id: (crypto.randomUUID ? crypto.randomUUID() : Appwrite.ID.unique()), type: "text", label: "Full Name", options: [], products: [] },
       { id: (crypto.randomUUID ? crypto.randomUUID() : Appwrite.ID.unique()), type: "text", label: "Phone Number", options: [], products: [] },
@@ -243,19 +241,12 @@ async function ensureUserProvisioned(user) {
       { id: (crypto.randomUUID ? crypto.randomUUID() : Appwrite.ID.unique()), type: "textarea", label: "Additional Notes / Requests", options: [], products: [] },
       { id: (crypto.randomUUID ? crypto.randomUUID() : Appwrite.ID.unique()), type: "product", label: "Products", options: [], products: [] }
     ];
-    try {
-      await databases.createDocument(DB_ID, FORMS, user.$id, {
-        userId: user.$id,
-        isActive: true,
-        whatsappNumber: "",
-        whatsappOrderRedirectEnabled: false
-      });
-    } catch (createFormError) {
-      // Ignore a duplicate create from another tab, but not a real schema or
-      // permission error. Verify that the document now exists before continuing.
-      try { await databases.getDocument(DB_ID, FORMS, user.$id); }
-      catch (_) { throw createFormError; }
-    }
+    await xrCreateForm(databases, user.$id, {
+      isActive: true,
+      whatsappNumber: "",
+      whatsappOrderRedirectEnabled: false,
+      customerOrderUpdatesEnabled: false
+    });
   }
 
   const subs = await databases.listDocuments(DB_ID, SUBS, [

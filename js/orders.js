@@ -18,8 +18,8 @@ const PRODUCT_IMAGES_BUCKET = "696825350032fe17c1eb";
 EXTERNAL SERVICE SETUP
 ========================= */
 const client = new Appwrite.Client()
-  .setEndpoint('https://nyc.cloud.appwrite.io/v1')
-  .setProject('695981480033c7a4eb0d');
+  .setEndpoint(window.XR_CFG.endpoint)
+  .setProject(window.XR_CFG.projectId);
 
 const account = new Appwrite.Account(client);
 const databases = new Appwrite.Databases(client);
@@ -175,7 +175,7 @@ ORIGINAL_BUY_SUBSCRIPTION_END
 // Replaces the old buySubscription(days) flow: sends the seller to
 // an external page where they upload their payment proof manually.
 // TODO: replace this placeholder URL with your real payment/upload page.
-const PAYMENT_UPLOAD_URL = "https://xredro.com.ng/form?fid=697c34ab17039e5fc78f";
+const PAYMENT_UPLOAD_URL = "https://xredro.com.ng/form?fid=xrpay";
 
 function goToPaymentUpload() {
   window.location.href = PAYMENT_UPLOAD_URL;
@@ -698,7 +698,7 @@ function renderOrders(orders) {
     if (status === "pending") {
       payment = order.paymentProof
         ? `<button type="button" class="ord-proof" onclick="viewImage('${proofId}')" aria-label="View payment proof full size">
-             <img loading="lazy" alt="Payment proof" src="https://nyc.cloud.appwrite.io/v1/storage/buckets/${PRODUCT_IMAGES_BUCKET}/files/${proofId}/view?project=695981480033c7a4eb0d">
+             <img loading="lazy" alt="Payment proof" src="https://nyc.cloud.appwrite.io/v1/storage/buckets/${PRODUCT_IMAGES_BUCKET}/files/${proofId}/view?project=${window.XR_CFG.projectId}">
              <span>View full size</span></button>`
         : `<span class="xr-text-2">No payment proof uploaded</span>`;
     } else if (status === "cancelled") {
@@ -786,7 +786,7 @@ function viewImage(fileId) {
   }
 
   modal.innerHTML = `
-    <img src="https://nyc.cloud.appwrite.io/v1/storage/buckets/696825350032fe17c1eb/files/${fileId}/view?project=695981480033c7a4eb0d" />
+    <img src="https://nyc.cloud.appwrite.io/v1/storage/buckets/696825350032fe17c1eb/files/${fileId}/view?project=${window.XR_CFG.projectId}" />
   `;
   modal.classList.remove("hidden");
 }

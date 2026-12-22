@@ -17,8 +17,8 @@ const ORDERS = "orders";
 EXTERNAL SERVICE SETUP
 ========================= */
 const client = new Appwrite.Client()
-  .setEndpoint('https://nyc.cloud.appwrite.io/v1')
-  .setProject('695981480033c7a4eb0d');
+  .setEndpoint(window.XR_CFG.endpoint)
+  .setProject(window.XR_CFG.projectId);
 
 const account = new Appwrite.Account(client);
 const databases = new Appwrite.Databases(client);
@@ -320,7 +320,7 @@ ORIGINAL_BUY_SUBSCRIPTION_END
 // Replaces the old buySubscription(days) flow: sends the seller to
 // an external page where they upload their payment proof manually.
 // TODO: replace this placeholder URL with your real payment/upload page.
-const PAYMENT_UPLOAD_URL = "https://xredro.com.ng/form?fid=697c34ab17039e5fc78f";
+const PAYMENT_UPLOAD_URL = "https://xredro.com.ng/form?fid=xrpay";
 
 function goToPaymentUpload() {
   window.location.href = PAYMENT_UPLOAD_URL;
@@ -378,7 +378,9 @@ function showExpiryNotice(daysLeft, msLeft) {
 
 async function copyFormLink(platform = "current") {
   if (!user?.$id) return showToast("Your account is still loading. Try again in a moment.", "error");
-  const link = getPublicFormLink(user.$id, platform);
+  const store = await xrMyForm(databases, user.$id).catch(() => null);
+  if (!store) return showToast("Open the builder first to create your store.", "error");
+  const link = getPublicFormLink(store.$id, platform);
   try {
     await copyTextCompat(link);
     if (window.XrSetup) { XrSetup.markShared(user.$id); const c = document.getElementById("setupCard"); if (c && !c.hidden && typeof loadSetupCard === "function") loadSetupCard(user.$id); }
@@ -452,7 +454,7 @@ function viewPaymentImage(fileId) {
   fileId = String(fileId || "").replace(/[^A-Za-z0-9_.-]/g, "");
   if (!fileId) return;
   const modal = document.getElementById("paymentImageModal");
-  modal.innerHTML = `<img src="https://nyc.cloud.appwrite.io/v1/storage/buckets/696825350032fe17c1eb/files/${fileId}/view?project=695981480033c7a4eb0d" />`;
+  modal.innerHTML = `<img src="https://nyc.cloud.appwrite.io/v1/storage/buckets/696825350032fe17c1eb/files/${fileId}/view?project=${window.XR_CFG.projectId}" />`;
   modal.classList.remove("hidden");
 }
 
@@ -464,9 +466,9 @@ async function loadSetupCard(userId) {
   const el = document.getElementById("setupCard");
   if (!el || !window.XrSetup) return;
   let form = null, orderCount = 0;
-  try { form = await databases.getDocument(DB_ID, FORMS, userId); } catch (e) { form = null; /* no store saved yet */ }
+  try { form = await xrMyForm(databases, userId); } catch (e) { form = null; /* no store saved yet */ }
   try { orderCount = (await databases.listDocuments(DB_ID, ORDERS, [Query.equal("userId", userId), Query.limit(1)])).total || 0; } catch (e) { orderCount = 0; }
-  const draw = () => XrSetup.render(el, XrSetup.compute({ form, orderCount, shared: XrSetup.isShared(userId), storeUrl: getPublicFormLink(userId) }), {
+  const draw = () => XrSetup.render(el, XrSetup.compute({ form, orderCount, shared: XrSetup.isShared(userId), storeUrl: form ? getPublicFormLink(form.$id) : "" }), {
     share: () => openShareKit()
   });
   draw();
@@ -478,8 +480,9 @@ SHARE KIT (js/share-kit.js): a share image and captions from the seller's own st
 async function openShareKit() {
   if (!window.XrShare || !user) return;
   let form = null;
-  try { form = await databases.getDocument(DB_ID, FORMS, user.$id); } catch (e) { form = null; /* no store saved yet */ }
-  XrShare.open({ form, link: getPublicFormLink(user.$id), onShared: () => { if (window.XrSetup) { XrSetup.markShared(user.$id); loadSetupCard(user.$id); } } });
+  try { form = await xrMyForm(databases, user.$id); } catch (e) { form = null; /* no store saved yet */ }
+  if (!form) return showToast("Open the builder first to create your store.", "error");
+  XrShare.open({ form, link: getPublicFormLink(form.$id), onShared: () => { if (window.XrSetup) { XrSetup.markShared(user.$id); loadSetupCard(user.$id); } } });
 }
 
 /* =========================
@@ -490,7 +493,7 @@ async function initDashboard() {
   if (!user) return;
 
   const viewLink = document.getElementById("viewStoreLink");
-  if (viewLink) viewLink.href = getPublicFormLink(user.$id);
+  if (viewLink) xrMyForm(databases, user.$id).then(s => { if (s) viewLink.href = getPublicFormLink(s.$id); }).catch(() => {});
 
   try {
     res = await databases.listDocuments(DB_ID, USERS, [

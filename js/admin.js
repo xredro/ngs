@@ -1,13 +1,13 @@
 /* X-Redro manual subscription administration. Writes are performed by an Appwrite Function, not directly from the browser. */
 const client = new Appwrite.Client()
-  .setEndpoint("https://nyc.cloud.appwrite.io/v1")
-  .setProject("695981480033c7a4eb0d");
+  .setEndpoint(window.XR_CFG.endpoint)
+  .setProject(window.XR_CFG.projectId);
 const account = new Appwrite.Account(client);
 const functions = new Appwrite.Functions(client);
 const databases = new Appwrite.Databases(client);
 
 // Replace this with the Function ID created in Appwrite Console.
-const ADMIN_FUNCTION_ID = "6aca4fc1003185200a1c";
+const ADMIN_FUNCTION_ID = "subscription-admin";
 // Authorization is enforced by Appwrite Function Execute permissions (X-Redro Admins Team),
 // not by a client-side email allowlist that can be edited in the browser.
 

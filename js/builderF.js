@@ -17,8 +17,8 @@ const PRODUCT_IMAGES_BUCKET = "696825350032fe17c1eb";
 EXTERNAL SERVICE SETUP
 ========================= */
 const client = new Appwrite.Client()
-  .setEndpoint('https://nyc.cloud.appwrite.io/v1')
-  .setProject('695981480033c7a4eb0d');
+  .setEndpoint(window.XR_CFG.endpoint)
+  .setProject(window.XR_CFG.projectId);
 
 const account = new Appwrite.Account(client);
 const databases = new Appwrite.Databases(client);
@@ -252,7 +252,7 @@ ORIGINAL_BUY_SUBSCRIPTION_END
 // Replaces the old buySubscription(days) flow: sends the seller to
 // an external page where they upload their payment proof manually.
 // TODO: replace this placeholder URL with your real payment/upload page.
-const PAYMENT_UPLOAD_URL = "https://xredro.com.ng/form?fid=697c34ab17039e5fc78f";
+const PAYMENT_UPLOAD_URL = "https://xredro.com.ng/form?fid=xrpay";
 
 function goToPaymentUpload() {
   window.location.href = PAYMENT_UPLOAD_URL;
@@ -799,7 +799,7 @@ async function uploadProductImage(fieldId, index, input) {
       PRODUCT_IMAGES_BUCKET,
       Appwrite.ID.unique(),
       file,
-      [Appwrite.Permission.read(Appwrite.Role.any())]
+      [Appwrite.Permission.read(Appwrite.Role.any()), Appwrite.Permission.delete(Appwrite.Role.user(user.$id))]
     );
   } catch (err) {
     console.error(err);
@@ -967,7 +967,7 @@ async function uploadStoreImage(kind, input) {
       PRODUCT_IMAGES_BUCKET,
       Appwrite.ID.unique(),
       file,
-      [Appwrite.Permission.read(Appwrite.Role.any())]
+      [Appwrite.Permission.read(Appwrite.Role.any()), Appwrite.Permission.delete(Appwrite.Role.user(user.$id))]
     );
     // the old file is removed on Save, same as replaced product images
     if (storeConfig[kind + "Id"]) imagesMarkedForDeletion.push(storeConfig[kind + "Id"]);
@@ -1100,7 +1100,8 @@ async function initBuilder() {
   } 
 
   try {
-    const formDoc = await databases.getDocument(DB_ID, FORMS, user.$id);
+    const formDoc = await xrMyForm(databases, user.$id);
+    if (!formDoc) throw { code: 404 };
     fields = [];
 
     if (formDoc.fields && Array.isArray(formDoc.fields)) {
@@ -1122,7 +1123,7 @@ async function initBuilder() {
         }
       }).filter(Boolean);
     }  
-    formId = user.$id;
+    formId = formDoc.$id;
     formTitle = formDoc.title || "";
     formSubtitle = formDoc.subtitle || "";
     selectedStoreTheme = formDoc.storeTheme || "r1";
@@ -1141,13 +1142,12 @@ async function initBuilder() {
       showToast("Could not load your store. Check your connection and reload the page.", "error");
       return;
     }
-    const created = await databases.createDocument(DB_ID, FORMS, user.$id, {
-      userId: user.$id,
+    const created = await xrCreateForm(databases, user.$id, {
       fields: [],
       $createdAt: new Date().toISOString()
     });
     fields = [];
-    formId = user.$id;
+    formId = created.$id;
     // a brand-new store knows straight away whether the storeConfig field exists, so Store details work without a reload
     storeConfigSupported = !!created && Object.prototype.hasOwnProperty.call(created, "storeConfig");
     storeConfig = storefrontNormalizeConfig(created && created.storeConfig);

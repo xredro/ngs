@@ -20,7 +20,7 @@
   const esc = v => String(v == null ? "" : v).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
   const naira = n => "₦" + (Math.round((Number(n) || 0) * 100) / 100).toLocaleString("en-NG", { minimumFractionDigits: Number(n) % 1 ? 2 : 0 });
   const tick = () => new Promise(r => setTimeout(r, 0));
-  const proofUrl = id => `https://nyc.cloud.appwrite.io/v1/storage/buckets/${PRODUCT_IMAGES_BUCKET}/files/${encodeURIComponent(id)}/view?project=695981480033c7a4eb0d`;
+  const proofUrl = id => `https://nyc.cloud.appwrite.io/v1/storage/buckets/${PRODUCT_IMAGES_BUCKET}/files/${encodeURIComponent(id)}/view?project=${window.XR_CFG.projectId}`;
   const cleanId = v => String(v || "").replace(/[^A-Za-z0-9_.-]/g, "");
 
   let S = null;       // the whole workspace state; null when closed

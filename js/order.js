@@ -13,7 +13,7 @@
   const MAX_FILES = 4;
   const MAX_FILE_BYTES = 10 * 1024 * 1024;
 
-  const client = new Appwrite.Client().setEndpoint("https://nyc.cloud.appwrite.io/v1").setProject("695981480033c7a4eb0d");
+  const client = new Appwrite.Client().setEndpoint(window.XR_CFG.endpoint).setProject(window.XR_CFG.projectId);
   const databases = new Appwrite.Databases(client);
   const storage = new Appwrite.Storage(client);
   const Query = Appwrite.Query;

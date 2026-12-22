@@ -16,8 +16,8 @@ const PAYMENTS = "payments";
 EXTERNAL SERVICE SETUP
 ========================= */
 const client = new Appwrite.Client()
-  .setEndpoint('https://nyc.cloud.appwrite.io/v1')
-  .setProject('695981480033c7a4eb0d');
+  .setEndpoint(window.XR_CFG.endpoint)
+  .setProject(window.XR_CFG.projectId);
 
 const account = new Appwrite.Account(client);
 const databases = new Appwrite.Databases(client);
@@ -270,7 +270,7 @@ ORIGINAL_BUY_SUBSCRIPTION_END
 // Replaces the old buySubscription(days) flow: sends the seller to
 // an external page where they upload their payment proof manually.
 // TODO: replace this placeholder URL with your real payment/upload page.
-const PAYMENT_UPLOAD_URL = "https://xredro.com.ng/form?fid=697c34ab17039e5fc78f";
+const PAYMENT_UPLOAD_URL = "https://xredro.com.ng/form?fid=xrpay";
 
 function goToPaymentUpload() {
   window.location.href = PAYMENT_UPLOAD_URL;

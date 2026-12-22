@@ -15,8 +15,8 @@ const PRODUCT_IMAGES_BUCKET = "696825350032fe17c1eb";
 EXTERNAL SERVICE SETUP
 ========================= */
 const client = new Appwrite.Client()
-  .setEndpoint('https://nyc.cloud.appwrite.io/v1')
-  .setProject('695981480033c7a4eb0d');
+  .setEndpoint(window.XR_CFG.endpoint)
+  .setProject(window.XR_CFG.projectId);
 
 const databases = new Appwrite.Databases(client);
 
@@ -194,7 +194,7 @@ function buildWhatsAppOrderUrl(rawFormData, totalAmount, paymentFileId, orderId 
 }
 
 function paymentImageUrl(fileId) {
-  return `https://nyc.cloud.appwrite.io/v1/storage/buckets/${PRODUCT_IMAGES_BUCKET}/files/${encodeURIComponent(fileId)}/view?project=695981480033c7a4eb0d`;
+  return `https://nyc.cloud.appwrite.io/v1/storage/buckets/${PRODUCT_IMAGES_BUCKET}/files/${encodeURIComponent(fileId)}/view?project=${window.XR_CFG.projectId}`;
 }
 
 /* The seller can mark a product sold out while a customer already has it in their cart.

@@ -93,7 +93,7 @@ function xrThumbs(list, when) {
   return `<div class="ord-proofs">${list.map(pid => {
     const f = xrCleanId(pid);
     return `<button type="button" class="ord-proof ord-proof--small" onclick="viewImage('${escapeHtml(f)}')" aria-label="View payment image full size">
-      <img loading="lazy" alt="Payment image" src="https://nyc.cloud.appwrite.io/v1/storage/buckets/${PRODUCT_IMAGES_BUCKET}/files/${escapeHtml(f)}/view?project=695981480033c7a4eb0d"><span>${escapeHtml(when)}</span></button>`;
+      <img loading="lazy" alt="Payment image" src="https://nyc.cloud.appwrite.io/v1/storage/buckets/${PRODUCT_IMAGES_BUCKET}/files/${escapeHtml(f)}/view?project=${window.XR_CFG.projectId}"><span>${escapeHtml(when)}</span></button>`;
   }).join("")}</div>`;
 }
 
