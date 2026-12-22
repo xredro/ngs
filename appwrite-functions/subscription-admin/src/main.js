@@ -59,7 +59,7 @@ module.exports = async ({ req, res, log, error }) => {
       const userId = String(body.userId || '').trim();
       const planName = String(body.plan || '');
       const durationDays = Number(body.days);
-      const presets = { weekly: 7, monthly: 30, quarterly: 90 };
+      const presets = { weekly: 7, monthly: 30, bimonthly: 60, quarterly: 90, fourmonthly: 120 };
       const expectedDays = presets[planName];
       const validCustom = planName.startsWith('custom-') && Number.isInteger(durationDays) && durationDays >= 1 && durationDays <= 3650;
       if (!userId || !(expectedDays === durationDays || validCustom)) {
