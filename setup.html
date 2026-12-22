@@ -4,7 +4,7 @@
 <style>body{font-family:sans-serif;max-width:560px;margin:auto;padding:16px}input,button{width:100%;box-sizing:border-box;padding:12px;margin:6px 0;font-size:16px}pre{white-space:pre-wrap;word-break:break-word;font-size:13px}</style></head><body>
 <h2>X Redro rebuild</h2>
 <input id="ep" value="https://nyc.cloud.appwrite.io/v1" placeholder="API endpoint">
-<input id="pid" placeholder="New Project ID">
+<input id="pid" value="xredro" placeholder="Project ID">
 <input id="key" type="password" placeholder="Setup API key (all scopes)">
 <input id="fkey" type="password" placeholder="Functions API key (database scopes)">
 <button onclick="run(build)">1. Build database, bucket, functions</button>
@@ -41,7 +41,7 @@ const S=(k,n=255,a=false)=>[k,'s',n,a], B=(k,v=false)=>[k,'b',v], I=k=>[k,'i'], 
 const any='create("any")', users='create("users")';
 const TABLES=[
  [USERS,'Users',[users],[S('userId',36),S('email',320),S('username',128),S('theme',20),S('accountStatus',20),B('trialUsed')],['userId','email']],
- ['form','Forms',['read("any")',users],[S('userId',36),B('isActive',true),S('title',255),S('subtitle',500),S('fields',100000,true),S('storeTheme',50),S('storeConfig',20000),S('whatsappNumber',20),B('whatsappOrderRedirectEnabled'),B('customerOrderUpdatesEnabled')],['userId']],
+ ['form','Forms',['read("any")',users],[S('userId',36),B('isActive',true),S('title',255),S('subtitle',500),S('fields',100000,true),S('storeTheme',50),S('storeConfig',20000),S('whatsappNumber',20),B('whatsappOrderRedirectEnabled'),B('customerOrderUpdatesEnabled')],['!userId']],
  ['subscriptions','Subscriptions',[users],[S('userId',36),S('plan',50),I('durationDay'),D('startsAt'),D('expiresAt'),S('status',20)],['userId','status','expiresAt']],
  ['payments','Payments',[users],[S('userId',36),S('plan',50),I('durationDay'),F('amount'),D('expiresAt'),B('used'),S('status',20)],['userId','status']],
  ['orders','Orders',[any],[S('userId',36),S('formId',36),S('formData',20000,true),F('totalAmount'),S('status',20),S('paymentProof',64),S('publicOrderID',40),S('verifiedTx',500),D('verifiedAt')],['userId','status','!publicOrderID']],
@@ -86,6 +86,16 @@ async function finish(){
   const u=(await api('GET','/users?queries[]='+q)).users[0];
   if(!u)throw new Error('No account with that email yet. Sign up on your site first.');
   await make('admin membership','/teams/xredro-admins/memberships',{userId:u.$id,roles:['admin']});
-  log('\nPlatform user ID (send me this):\n'+u.$id);
+  const docs=`/databases/${DB}/collections/form/documents`;
+  const fq=encodeURIComponent(JSON.stringify({method:'equal',attribute:'userId',values:[u.$id]}));
+  const old=(await api('GET',docs+'?queries[]='+fq)).documents[0];
+  if(!old)throw new Error('Log in to the platform account on your site once, then tap again.');
+  if(old.$id!=='xrpay'){
+    const data={};for(const k in old)if(k[0]!=='$')data[k]=old[k];
+    const me=`user:${u.$id}`, perms=[`read("${me}")`,`update("${me}")`,`delete("${me}")`];
+    await api('DELETE',docs+'/'+old.$id);
+    await api('POST',docs,{documentId:'xrpay',data,permissions:perms});
+  }
+  log('OK  payment store is now ?fid=xrpay');
 }
 </script></body></html>
