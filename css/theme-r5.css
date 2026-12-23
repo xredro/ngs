@@ -60,7 +60,9 @@
 .theme-r5.sf-chrome .sf-h2 { font-family: 'Playfair Display', serif; font-weight: 400; font-size: 22px; text-align: center; letter-spacing: 0.04em; }
 .theme-r5.sf-chrome .sf-toolbar { justify-content: center; }
 .theme-r5.sf-chrome .cat-chip { border-radius: 0; font-size: 12.5px; letter-spacing: 0.1em; text-transform: uppercase; }
-.theme-r5.sf-chrome .category-scroll { justify-content: center; }
+.theme-r5.sf-chrome .category-scroll { justify-content: flex-start; }
+.theme-r5.sf-chrome .category-scroll > :first-child { margin-left: auto; }
+.theme-r5.sf-chrome .category-scroll > :last-child { margin-right: auto; }
 .theme-r5.sf-chrome .sf-card { background: transparent; border: 0; box-shadow: none; }
 .theme-r5.sf-chrome .sf-card-media { border-radius: 2px; background: #F3EDE0; }
 .theme-r5.sf-chrome .sf-card-name { margin: 6px 0 0; font-family: 'Playfair Display', serif; font-weight: 400; font-size: 19px; text-align: center; }
