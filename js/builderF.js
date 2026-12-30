@@ -437,6 +437,22 @@ function addField(type) {
   renderFields();
 }
 
+/* ---------------- ADD PRODUCT ---------------- */
+function addProduct() {
+  let field = fields.find(f => f.type === "product");
+  if (!field) {
+    field = { id: crypto.randomUUID(), type: "product", label: getDefaultLabel("product"), options: [], products: [] };
+    fields.push(field);
+  }
+  const state = getProductUIState(field.id);
+  field.products.push({
+    name: "", price: "", imageId: "", imageUrl: "",
+    category: state.activeCategory === "All" ? "General" : state.activeCategory
+  });
+  state.editingIndex = field.products.length - 1;
+  renderFields();
+}
+
 /* ---------------- RENDER ---------------- */
 let expandedFieldIds = new Set(); // transient UI-only state — which Input Field cards are expanded
 
