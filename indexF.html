@@ -56,7 +56,7 @@
   <div class="mobile-menu">
     <a href="dashboard.html">Dashboard</a>
     <a href="orders.html">Orders</a>
-    <a class="active" href="indexF.html">Store Builder</a>
+    <a class="active" href="indexF.html">Form Builder</a>
     <a href="settings.html">Settings</a>
 
    <div class="mobile-theme-toggle"> 
@@ -209,7 +209,13 @@
   <!-- PRODUCTS -->
   <details class="xr-card bld-sec" id="secProducts" open>
     <summary><span class="bld-sec__title">Products</span><span class="bld-sec__hint" id="hintProducts">&nbsp;</span></summary>
-    <div class="bld-sec__body"><div id="productFields"></div></div>
+    <div class="bld-sec__body">
+      <div class="xr-row xr-row--between">
+        <p class="xr-hint" style="margin:0">The items customers can order.</p>
+        <button class="add-btn xr-btn xr-btn--secondary xr-btn--sm" type="button" onclick="addProduct()">+ Add product</button>
+      </div>
+      <div id="productFields"></div>
+    </div>
   </details>
 
   <!-- INPUT FIELDS -->
@@ -238,7 +244,6 @@
     <button type="button" class="add-menu-option" onclick="addField('number')">Number Input</button>
     <button type="button" class="add-menu-option" onclick="addField('textarea')">Text Area</button>
     <button type="button" class="add-menu-option" onclick="addField('dropdown')">Drop-down Menu</button>
-    <button type="button" class="add-menu-option" onclick="addField('product')">Product Listing</button>
     <button type="button" class="add-menu-option" onclick="addField('additional_fee')">Additional Fee</button>
   </section>
 </div>
